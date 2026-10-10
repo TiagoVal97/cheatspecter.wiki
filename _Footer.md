@@ -1,0 +1,1 @@
+CheatSpecter is free software under the GPL-3.0 license and comes with no warranty. Use it at your own risk. [Releases](https://github.com/TiagoVal97/cheatspecter/releases) · [Changelog](https://github.com/TiagoVal97/cheatspecter/blob/main/CHANGELOG.md) · [Report a problem](https://github.com/TiagoVal97/cheatspecter/issues)
