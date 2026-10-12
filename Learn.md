@@ -1,4 +1,4 @@
-The **Learn** page is a short course built into the app: twelve lessons, from "what is a game's memory?" to cheats that survive a game update. It is on the first screen, and next to Disconnect once you are connected.
+The **Learn** page is a short course built into the app: twelve lessons, from "what is a game's memory?" to cheats that survive a game update. It is on the first screen, and at the top of the page, next to the Settings gear, once you are connected. Every lesson step has its own address (for example `#/learn/find-a-number/3`), so a reload or a saved link opens the same step (beta, new in 0.4.3).
 
 ![The Learn page](https://raw.githubusercontent.com/TiagoVal97/cheatspecter/main/docs/screenshots/learn.png)
 

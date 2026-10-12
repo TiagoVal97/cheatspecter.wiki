@@ -64,10 +64,16 @@ While the cheat is on, each variable shows as a box on the cheat's row and can b
 
 Everything is assembled first, sizes and jump distances are checked, and the game's original bytes are compared with what the cheat expects. If any part fails, nothing is written. The editor shows whether the place was found once, several times or not at all, and the game's original line that will be replaced.
 
+### Switched on somewhere else
+
+A code cheat can be switched on from another browser, or by an assistant through the [[MCP Server]]. When you then switch it on in the app, the app finds it already in the game and takes it over as it is, so you can switch it off from here. Its variables cannot be shown until you switch it off and on again from the app. *(Beta, new in 0.4.3; not yet tried on a real PS5.)*
+
+This needs the game's original bytes, which cheats saved by the app and, since 0.4.3, by the MCP server's `add_cheat` carry. When the app cannot take a hook over, it says so: switch the cheat off where it was switched on, or restart the game.
+
 ### Limits
 
 - A hook replaces at least five bytes. Switch one on at a quiet moment in the game.
-- Code cheats cannot be kept on by the PS5 without the browser.
+- Code cheats cannot be kept on by the PS5 without the browser. They can be in the game's start set: the page switches them on when you open it on the game (see [[Making and Managing Cheats]]).
 - A wrong code cheat can crash the game. Save your game first.
 
 ## Scripts
@@ -91,6 +97,8 @@ while (true) {
 | `await cs.write(address, type, value)` | Writes a value |
 | `await cs.readBytes(address, count)` | Reads raw bytes as hex text |
 | `await cs.writeBytes(address, "90 90 90")` | Writes raw bytes |
+| `await cs.readText(address, max)` | Reads text up to its closing zero byte. At most 256 bytes unless you pass `max` (up to 65536). *(Beta)* |
+| `await cs.search(type, value, options)` | Searches the game's memory for a value and returns a list of addresses. *(Beta)* |
 | `await cs.address("game+1A2B3C")` | Turns an offset in the game's executable into an address |
 | `await cs.find("89 81 ?? ?? 00 00")` | Finds a byte pattern in the game's code; the address, or null |
 | `await cs.pointer("game+10100", 0x340)` | Follows a pointer path to an address |
@@ -101,6 +109,29 @@ while (true) {
 | `await cs.notify("text")` | Shows a notification on the TV |
 | `await cs.sleep(ms)` | Waits |
 | `cs.log("anything")` | Prints under the script |
+
+### Searching from a script
+
+> **Beta.** `cs.search` and `cs.readText` are new in 0.4.3 and have not yet been tried on a real PS5.
+
+`cs.search` does what a first search on the Find tab does, from a script: it looks through the game's writable memory for a value of one type and returns the addresses that hold it.
+
+```js
+// Every place that holds 100 as a 4-byte number.
+const hits = await cs.search("u32", 100);
+cs.log(`${hits.length} places hold 100`);
+
+// Faster: only look between two addresses, and stop at 500 results.
+const some = await cs.search("u32", 100, { from: 0x2000000000, to: 0x2100000000, limit: 500 });
+```
+
+- `type` is one of the value types above.
+- `from` and `to` narrow the search to part of memory; `to` must be above `from`.
+- `limit` is how many addresses at most come back: 10,000 unless you say otherwise, and at most 100,000.
+
+A search of a big game can take a minute or more, like the first search on the Find tab. Narrow it with `from` and `to` when you can.
+
+`cs.readText(address)` reads text such as a name: it returns what is at the address up to the first zero byte, read as UTF-8.
 
 ### Commands and hotkeys
 
@@ -117,3 +148,7 @@ cs.onHotkey("F7", () => cs.variable("speedMultiplier").set(2));
 ```
 
 Hotkeys work while the page is open and in front.
+
+## Scripts run by an assistant
+
+An assistant using the [[MCP Server]] can run a saved script with `set_cheat`. The script runs on the computer where the MCP server runs, to the end, and the assistant gets the script's log back. A script that offers commands or hotkeys needs the web app, so it is stopped there, and any script is stopped after 10 minutes. *(Beta, new in 0.4.3; not yet tried on a real PS5.)*

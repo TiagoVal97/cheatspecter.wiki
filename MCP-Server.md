@@ -52,6 +52,11 @@ It speaks MCP over standard input and output and needs Node.js 18 or newer.
 
 Cheats the assistant saves go into the same `.cspecter` file on the PS5 that the web app loads, so they appear there as switches.
 
+**New in 0.4.3 (beta, not yet tried on a real PS5):**
+
+- `set_cheat` on a script runs it to the end, on the computer where the MCP server runs, and gives the assistant its log. Scripts that offer commands or hotkeys still need the web app; the server stops those, and any script after 10 minutes.
+- `add_cheat` records the game's original bytes with a code cheat. A code cheat the assistant switched on can then be switched off from the web app, which takes it over.
+
 ## Good to know
 
 - **You still play the game.** The assistant cannot press buttons on the controller. It will ask you to fire a shot or spend some money and tell it the new number.
@@ -61,6 +66,6 @@ Cheats the assistant saves go into the same `.cspecter` file on the PS5 that the
 - **Starting a game closes the one that is running.** `launch_game` tells the assistant to check with you first.
 - **Writes are real.** `write_memory` and `set_cheat` change the running game. Save first.
 
-The server and its original 16 tools were tried by hand against a real PS5 in 0.3.0. The nine added in 0.4.0 (addresses, references, engine names, structures, text search, kept cheats) have only been tested against the simulated console.
+The server and its original 16 tools were tried by hand against a real PS5 in 0.3.0. The nine added in 0.4.0 (addresses, references, engine names, structures, text search, kept cheats) and the 0.4.3 changes above have only been tested against the simulated console.
 
 The full list is in the [[MCP Tool Reference]].

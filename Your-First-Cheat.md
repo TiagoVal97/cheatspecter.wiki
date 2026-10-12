@@ -37,8 +37,11 @@ The game hitches for a moment each time the watched value is written; that is no
 
 ## 5. Keep it
 
-- **Save → Save to PS5** stores your cheats on the console. They load by themselves the next time that game runs, from any device.
-- **Save → Save to this device** downloads a `.cspecter` file you can share.
+- Your cheats are saved on the console by themselves as you make them. They load by themselves the next time that game runs, from any device. The bar above **Your cheats** says "On your PS5, saved as you make changes".
+- **Save** in that bar downloads the game's `.cspecter` file to your phone or computer, to keep a copy or share it.
+- To have the cheat switched on every time the game starts, switch it on and choose **… → Save what's on as this game's start set** in the same bar. To have the PS5 hold it on even with the page closed, choose **Keep on, even with this page closed** in the cheat's own **…** menu. See [[Making and Managing Cheats]].
+
+Saving by itself, the new **Save** and the start set are new in 0.4.3 and are beta: they have not yet been tried on a real PS5.
 
 ## When the cheat affects enemies too
 

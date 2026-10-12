@@ -4,7 +4,8 @@ There are two ways to run CheatSpecter. The app is identical in both.
 | --- | --- | --- |
 | What runs where | A payload on the console serves the app | A small program on your computer serves the app and relays to the console |
 | Needs a computer | Only to send the payload, if that is how you load payloads | Yes, while you use it |
-| Game library, starting games, saving cheats on the PS5, cheats that stay on | Yes | Only if the payload is also on the console |
+| Game library, starting games, saving cheats on the PS5, cheats that stay on, the controller shortcut | Yes | Only if the payload is also on the console |
+| Shutting CheatSpecter down from the page | Yes | No |
 
 ## On the PS5
 
@@ -20,7 +21,11 @@ Things to know:
 - It has to be loaded again after each reboot, like any payload.
 - Loading a newer version replaces the one that is running. Loading the same version twice is harmless.
 - In a process list it appears as `cheatspecter.elf`.
-- Your cheats are kept on the console in `/data/cheatspecter/cheats/`, so they are there from any device and survive the PS5's address changing.
+- Your cheats are saved on the console by themselves, in `/data/cheatspecter/cheats/`, so they are there from any device and survive the PS5's address changing. Small settings (lesson progress, the controller shortcut, the log level) are in `/data/cheatspecter/prefs/`.
+- Bookmark the address. The part after `#` follows the screen you are on (for example `http://<PS5 IP>:8744/#/game/PPSA01234/cheats`), so a reload or a saved link opens the same screen. (Beta, new in 0.4.3.)
+- To open CheatSpecter on the PS5 itself without a phone, switch on the [[Controller Shortcut]] (beta).
+
+To stop it without restarting the console, open the page from the PS5's address, press **Settings** (the gear at the top) and choose **Shut down CheatSpecter on the PS5**. Load the payload again to use it. See [[Settings and Diagnostics]]; this is beta, new in 0.4.3.
 
 To send it from a computer with Node.js instead:
 
@@ -58,5 +63,7 @@ Choose **Demo console**. It is a pretend PS5 running a small made-up game, "Spec
 ## Updating
 
 Download the newer ELF and load it. It replaces the running copy. Your saved cheats are untouched.
+
+Files saved by 0.4.3 can still be read by 0.4.2; see [[The cspecter Format]].
 
 Next: [[Your First Cheat]].

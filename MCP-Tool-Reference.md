@@ -54,7 +54,7 @@ These work on the running game's `.cspecter` file on the PS5, the same one the w
 | Tool | What it does |
 | --- | --- |
 | `list_cheats` | Shows the saved cheats and which are on. |
-| `add_cheat` | Saves a cheat, replacing any with the same name. Accepts `keep: true` for cheats the PS5 should keep on by itself. |
+| `add_cheat` | Saves a cheat, replacing any with the same name. Accepts `keep: true` for cheats the PS5 should keep on by itself. For a code cheat it also records the game's original bytes at each hooked place, so the web app can switch it off later even when it was switched on here (beta, 0.4.3). |
 | `remove_cheat` | Deletes a cheat, switching it off first. |
-| `set_cheat` | Switches a cheat on or off, or runs it if it is a one-time action. A cheat that does not match the game's code is refused unless `force` is set. |
+| `set_cheat` | Switches a cheat on or off, or runs it if it is a one-time action. A cheat that does not match the game's code is refused unless `force` is set. A script is run to the end and its log is returned; scripts that offer commands or hotkeys only work in the web app, and a script is stopped after 10 minutes (beta, 0.4.3). |
 | `kept_status` | Reports how the cheats the PS5 keeps on by itself are doing: on, waiting, does not fit this version, or a problem, and why. |
